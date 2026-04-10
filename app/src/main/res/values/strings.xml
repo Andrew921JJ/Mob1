@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Project</string>
+    <string name="activiti_1">Activiti 1</string>
+    <string name="open_activity_2">open activity 2</string>
+    <string name="third_activity">Third Activity</string>
+</resources>

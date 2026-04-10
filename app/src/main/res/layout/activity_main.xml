@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:text="Main Activity"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <!-- Поля для ввода данных -->
+    <EditText
+        android:id="@+id/editTextMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/textView"
+        android:layout_marginTop="30dp"
+        android:hint="Введите сообщение"
+        android:padding="12dp" />
+
+    <EditText
+        android:id="@+id/editTextNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextMessage"
+        android:layout_marginTop="16dp"
+        android:hint="Введите число"
+        android:inputType="number"
+        android:padding="12dp" />
+
+    <!-- Явные Intent (Explicit) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextNumber"
+        android:layout_marginTop="20dp"
+        android:text="ЯВНЫЙ INTENT (Explicit)"
+        android:textColor="#2196F3"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/buttonToSecond"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/editTextNumber"
+        android:layout_marginTop="50dp"
+        android:text="Явный Intent → SecondActivity"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonToThird"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonToSecond"
+        android:layout_marginTop="10dp"
+        android:text="Явный Intent → ThirdActivity"
+        android:padding="12dp" />
+
+    <!-- Неявные Intent (Implicit) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonToThird"
+        android:layout_marginTop="20dp"
+        android:text="НЕЯВНЫЙ INTENT (Implicit)"
+        android:textColor="#4CAF50"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/buttonOpenBrowser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonToThird"
+        android:layout_marginTop="50dp"
+        android:text="Неявный Intent → Открыть браузер"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonOpenDialer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonOpenBrowser"
+        android:layout_marginTop="10dp"
+        android:text="Неявный Intent → Открыть набор номера"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonShare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonOpenDialer"
+        android:layout_marginTop="10dp"
+        android:text="Неявный Intent → Поделиться текстом"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/buttonOpenMap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/buttonShare"
+        android:layout_marginTop="10dp"
+        android:text="Неявный Intent → Открыть карту"
+        android:padding="12dp" />
+
+    <TextView
+        android:id="@+id/textViewResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:text=""
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+</RelativeLayout>
