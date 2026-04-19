@@ -1,31 +1,73 @@
-package com.example.lab5; // Проверь название своего пакета
+package com.example.lab5;
 
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
 import android.os.Bundle;
+import android.os.IBinder;
+import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SecondActivity extends AppCompatActivity {
 
-    public static final String TRANSMITTED_STRING = "transmittedString";
-    public static final String TRANSMITTED_INT = "transmittedInt";
-    public static final String TRANSMITTED_BOOLEAN = "transmittedBoolean";
+    private boolean isCompleted = false;
+    private HomeSpaceService mService;
+    private boolean mBound = false;
+
+    // Подключаемся к сервису, чтобы обновлять уведомления
+    private ServiceConnection connection = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(ComponentName className, IBinder service) {
+            HomeSpaceService.LocalBinder binder = (HomeSpaceService.LocalBinder) service;
+            mService = binder.getService();
+            mBound = true;
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName arg0) {
+            mBound = false;
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_second);
 
-        String transmittedString = getIntent().getStringExtra(TRANSMITTED_STRING);
-        int transmittedInt = getIntent().getIntExtra(TRANSMITTED_INT, -1);
-        boolean transmittedBoolean = getIntent().getBooleanExtra(TRANSMITTED_BOOLEAN, false);
+        TextView tvTitle = findViewById(R.id.tv_task_title);
+        TextView tvStatus = findViewById(R.id.tv_task_status);
+        Button btnChangeStatus = findViewById(R.id.btn_change_status);
 
-        TextView textView = findViewById(R.id.second_activity_text_view);
+        String taskName = getIntent().getStringExtra("task_key");
+        tvTitle.setText(taskName != null ? taskName : "Задача");
 
-        if (textView != null) {
-            textView.setText("These values were passed from previous screen"
-                    + "\n: transmittedString: " + transmittedString
-                    + "\n, transmittedInt: " + transmittedInt
-                    + "\n, transmittedBoolean: " + transmittedBoolean);
+        // Привязываемся к сервису
+        Intent intent = new Intent(this, HomeSpaceService.class);
+        bindService(intent, connection, Context.BIND_AUTO_CREATE);
+
+        btnChangeStatus.setOnClickListener(v -> {
+            isCompleted = !isCompleted;
+            String statusText = isCompleted ? "Выполнено" : "В процессе";
+
+            tvStatus.setText("Статус: " + statusText);
+
+            // ОБНОВЛЯЕМ УВЕДОМЛЕНИЕ (Твоя идея!)
+            if (mBound) {
+                mService.updateNotification("Задача [" + tvTitle.getText() + "] — " + statusText);
+            }
+        });
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mBound) {
+            unbindService(connection);
+            mBound = false;
         }
     }
 }

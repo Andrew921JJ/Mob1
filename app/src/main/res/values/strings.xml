@@ -1,5 +1,11 @@
 <resources>
-    <string name="app_name">lab5</string>
-    <string name="hello_world">Hello World!</string>
-    <string name="hello_land_world" translatable="false">Hello Land World!</string>
+    <string name="app_name">HomeSpace Tracker</string>
+    <string name="welcome_text">HomeSpace Tracker</string>
+    <string name="btn_add_task">Add and Go</string>
+    <string name="btn_go_to_tasks">View Tasks</string>
+    <string name="hint_task_name">Enter task name</string>
+    <string name="status_in_progress">Status: In Progress</string>
+    <string name="status_done">Status: Done</string>
+    <string name="change_status">Change status</string>
+    <string name="task_name">Task name</string>
 </resources>
